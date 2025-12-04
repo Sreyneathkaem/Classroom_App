@@ -1,10 +1,8 @@
 
-
 # 🎓 Classroom Learning App
 
 A modern, cross-platform mobile learning application built with **Expo SDK**, **React Native**, and **Expo Router**. Designed for students to seamlessly join classes, take quizzes, track assignments, and manage their learning journey — all in one place.
 
----
 
 ## ✨ Features
 
@@ -35,6 +33,12 @@ A modern, cross-platform mobile learning application built with **Expo SDK**, **
 - 📲 **Push Notifications** (Mobile)  
   Receive alerts for new assignments, quizzes, and grades.
 
+- 📷 **Cross-Platform Image Picker**  
+  Uses `expo-image-picker` on mobile and `<input type="file">` + IndexedDB on web.
+
+- 📦 **Modular Architecture**  
+  Clean separation of concerns: `components`, `constants`, `contexts`, `services`, `utils`.
+
 ---
 
 ## 🛠️ Tech Stack
@@ -55,27 +59,38 @@ A modern, cross-platform mobile learning application built with **Expo SDK**, **
 ## 📁 Project Structure
 
 ```
-app/
-├── (tabs)/               # Main authenticated tabs (Home, Classwork, Quiz, Settings)
-│   ├── home.jsx
-│   ├── classwork.jsx
-│   ├── quiz.jsx
-│   └── setting.jsx
-├── auth/                 # Authentication flow
-│   └── index.jsx
-├── class-detail.jsx      # Individual class details
-├── assignment.jsx        # Assignment details
-├── join-class.jsx        # Standalone class join screen
-├── notifications.jsx     # In-app notification center
-├── onboarding.jsx        # Welcome screen (optional)
-├── _layout.jsx           # Root layout with AuthProvider
-└── (tabs)/_layout.jsx    # Protected tab layout (auth guard)
-contexts/
-└── AuthContext.js        # Global auth state management
-constants/
-└── Data.js               # Mock class & quiz catalogs
-services/
-└── authService.js        # Auth logic (mock or real API)
+CLASSROOM_APP1/
+├── .vscode/                # VSCode settings
+│   ├── extension.json      # Recommended extensions
+│   └── settings.json       # Workspace settings
+├── app/                    # Expo app entrypoint
+│   ├── (tabs)/             # Main authenticated tabs
+│   │   ├── _layout.jsx     # Tab layout (protected by auth)
+│   │   ├── home.jsx
+│   │   ├── classwork.jsx
+│   │   ├── quiz.jsx
+│   │   └── setting.jsx
+│   ├── auth/               # Auth flow
+│   │   └── index.jsx
+│   ├── class-detail.jsx      # Individual class details
+│   ├── assignment.jsx        # Assignment details
+│   ├── join-class.jsx        # Standalone class join screen
+│   ├── notification.jsx      # In-app notification center
+│   ├── onboarding.jsx        # Welcome screen (optional)
+│   ├── _layout.jsx           # Root layout with AuthProvider
+│   └── index.jsx             # Entry point for unauthenticated users
+├── components/             # Reusable UI components
+├── constants/              # Data files (classes, quizzes)
+├── contexts/               # Global state (AuthContext)
+├── hooks/                  # Custom hooks
+├── services/               # Business logic (authService, dataService)
+├── utils/                  # Helper functions
+├── assets/                 # Images, fonts
+├── .env                    # Environment variables
+├── package.json            # Dependencies
+├── app.json                # Expo config
+├── README.md               # This file
+└── tsconfig.json           # TypeScript config (if using TS)
 ```
 
 ---
@@ -143,7 +158,6 @@ services/
 
 ---
 
-
 ## 🤝 Contribution
 
 This project is currently for educational use. Feel free to:
@@ -166,4 +180,4 @@ MIT License — free to use, modify, and distribute.
 
 ---
 
-> 💡 **Tip**: To enable **push notifications on mobile**, ensure your `app.json` includes a `projectId` from Expo.
+Let me know if you'd like a version with **Firebase integration**, **real API endpoints**, or **deployment instructions**!
