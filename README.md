@@ -1,50 +1,169 @@
-# Welcome to your Expo app 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
-## Get started
+# 🎓 Classroom Learning App
 
-1. Install dependencies
+A modern, cross-platform mobile learning application built with **Expo SDK**, **React Native**, and **Expo Router**. Designed for students to seamlessly join classes, take quizzes, track assignments, and manage their learning journey — all in one place.
 
+---
+
+## ✨ Features
+
+- 🔐 **Secure Authentication**  
+  Email/password login & registration with persistent session management.
+  
+- 📱 **QR Code Class & Quiz Joining**  
+  Scan QR codes to instantly join classes or quizzes (mobile only).
+
+- 📚 **Class Management**  
+  View enrolled classes with color-coded cards and subject details.
+
+- 🧠 **Quiz System**  
+  Take timed quizzes, view results, and review answers with detailed feedback.
+
+- 📝 **Assignment Tracking**  
+  See upcoming deadlines, submission status, and grades.
+
+- ⚙️ **Personalized Settings**  
+  Edit profile (with cross-platform camera & gallery picker), manage notifications, and sign out securely.
+
+- 🌐 **Web & Mobile Support**  
+  Works on **iOS**, **Android**, and **Web** (with graceful degradation for unsupported features like camera).
+
+- 🌗 **Dark Theme**  
+  Consistent dark UI across all screens (`#1a1a1a` background).
+
+- 📲 **Push Notifications** (Mobile)  
+  Receive alerts for new assignments, quizzes, and grades.
+
+---
+
+## 🛠️ Tech Stack
+
+| Category          | Technologies Used                                                                 |
+|------------------|------------------------------------------------------------------------------------|
+| **Framework**     | [Expo SDK 50+](https://docs.expo.dev/)                                            |
+| **Navigation**    | [Expo Router (File-based)](https://docs.expo.dev/router/introduction/)            |
+| **State**         | React Context API + `AsyncStorage`                                                |
+| **Storage**       | `@react-native-async-storage/async-storage` + **IndexedDB (Web)**                 |
+| **UI**            | React Native + Custom Dark Theme                                                  |
+| **Camera**        | `expo-camera` + `expo-image-picker`                                               |
+| **Notifications** | `expo-notifications` (Mobile only)                                                |
+| **Icons**         | `@expo/vector-icons` (Ionicons)                                                   |
+
+---
+
+## 📁 Project Structure
+
+```
+app/
+├── (tabs)/               # Main authenticated tabs (Home, Classwork, Quiz, Settings)
+│   ├── home.jsx
+│   ├── classwork.jsx
+│   ├── quiz.jsx
+│   └── setting.jsx
+├── auth/                 # Authentication flow
+│   └── index.jsx
+├── class-detail.jsx      # Individual class details
+├── assignment.jsx        # Assignment details
+├── join-class.jsx        # Standalone class join screen
+├── notifications.jsx     # In-app notification center
+├── onboarding.jsx        # Welcome screen (optional)
+├── _layout.jsx           # Root layout with AuthProvider
+└── (tabs)/_layout.jsx    # Protected tab layout (auth guard)
+contexts/
+└── AuthContext.js        # Global auth state management
+constants/
+└── Data.js               # Mock class & quiz catalogs
+services/
+└── authService.js        # Auth logic (mock or real API)
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js ≥ 18
+- Expo CLI: `npm install -g expo-cli`
+- Android/iOS simulator or physical device (for camera)
+
+### Installation
+1. Clone the repo:
    ```bash
-   npm install
+   git clone https://github.com/your-username/classroom-app.git
+   cd classroom-app
    ```
 
-2. Start the app
+2. Install dependencies:
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
 
+3. Start the app:
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+4. Scan QR code with **Expo Go** (mobile) or press `w` to open in browser.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🔒 Authentication Flow
 
-## Get a fresh project
+1. **Unauthenticated users** are redirected to `/auth`.
+2. On **login/register**, a mock token is saved to `AsyncStorage`.
+3. **Tabs are protected**: if no token exists, user is redirected to `/auth`.
+4. **Sign out** clears:
+   - `token`
+   - `user`
+   - `push_token`
+   - Profile image (from IndexedDB on web)
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
-```
+## 📷 Camera & QR Code Handling
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- **Mobile**: Uses `expo-camera` with `CameraView` and `onBarcodeScanned`.
+- **Web**: QR scanning is **disabled** (not supported); shows alert.
+- **Profile Photos**:  
+  - Mobile: Uses `expo-image-picker` (gallery/camera).  
+  - Web: Uses `<input type="file">` + **IndexedDB** for persistence.
 
-## Learn more
+> ✅ All camera logic is **shared between Settings and Quiz screens** for consistency.
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 🧪 Testing
 
-## Join the community
+- **Mobile**: Test QR scanning on **physical device** (simulators don’t support camera well).
+- **Web**: Test profile photo upload and form editing.
+- **Sign-out**: Verify user is redirected to `/auth` and cannot access tabs after logout.
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## 🤝 Contribution
+
+This project is currently for educational use. Feel free to:
+- Report issues
+- Suggest feature improvements
+- Extend with real backend integration (Firebase, Supabase, etc.)
+
+---
+
+## 📜 License
+
+MIT License — free to use, modify, and distribute.
+
+---
+
+## 🙋‍♂️ Author
+
+**Kaem Sreyneath**  
+📧 sk6024010075@camtech.edu.kh
+
+---
+
+> 💡 **Tip**: To enable **push notifications on mobile**, ensure your `app.json` includes a `projectId` from Expo.
